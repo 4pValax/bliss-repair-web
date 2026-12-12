@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bliss Repair | Reparación de electrónica en Cantillana, Sevilla</title>
+  <meta name="description" content="Reparación profesional de móviles, ordenadores y portátiles en Cantillana, Sevilla. Diagnóstico gratuito, precios claros y reparaciones rápidas."/>
+  <meta name="theme-color" content="#0A0D12"/>
+  <link rel="icon" type="image/png" href="assets/logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#0A0D12;
+      --bg2:#0F141B;
+      --panel:#121821;
+      --panel2:#161D28;
+      --ink:#F4F7FB;
+      --muted:#9AA7B6;
+      --dim:#667486;
+      --line:rgba(255,255,255,.08);
+      --line2:rgba(255,255,255,.14);
+      --blue:#3C8BFF;
+      --blue2:#7AB4FF;
+      --amber:#F0A35A;
+      --amber2:#FFCC8A;
+      --ok:#45D39A;
+      --radius:18px;
+      --ease:cubic-bezier(.22,1,.36,1);
+      --shadow:0 18px 60px rgba(0,0,0,.35);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit;background:none;border:none}
+    .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+    .g{background:linear-gradient(120deg,var(--blue2) 0%,var(--blue) 45%,#9FD0FF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .ga{color:var(--amber)}
+    /* ambient background */
+    .ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+      radial-gradient(ellipse 60% 45% at 15% 10%, rgba(60,139,255,.18), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 80% 15%, rgba(240,163,90,.10), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 70% 80%, rgba(60,139,255,.10), transparent 60%),
+      linear-gradient(180deg,#0A0D12 0%, #0B1017 100%);}
+    .gridfx{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+      background-image:linear-gradient(rgba(122,180,255,.045) 1px, transparent 1px),linear-gradient(90deg,rgba(122,180,255,.045) 1px, transparent 1px);
+      background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 60% at 50% 20%, #000 30%, transparent 100%);}
+    /* nav */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s, border-color .3s, backdrop-filter .3s;border-bottom:1px solid transparent}
+    .nav.scrolled{background:rgba(10,13,18,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+    .nav-in{width:min(1180px,calc(100% - 48px));margin:0 auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:inline-flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:-.01em}
+    .brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+    .brand small{color:var(--muted);font-weight:600}
+    .nav-links{display:flex;gap:26px;list-style:none}
+    .nav-links a{font-size:.9rem;color:var(--muted);transition:color .2s}
+    .nav-links a:hover{color:var(--ink)}
+    .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;background:var(--blue);color:#06111F;font-weight:700;font-size:.88rem;transition:transform .2s, box-shadow .2s, background .2s;white-space:nowrap}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(60,139,255,.28);background:#5AA0FF}
+    .hamb{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line2);border-radius:10px;color:var(--muted);cursor:pointer}
+    .mobile{display:none;position:fixed;top:82px;left:12px;right:12px;background:rgba(16,21,29,.96);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:18px;padding:18px;z-index:99;box-shadow:var(--shadow)}
+    .mobile.open{display:block}
+    .mobile a{display:block;padding:12px 4px;color:#D7E2EE;border-bottom:1px solid var(--line);font-size:.98rem}
+    .mobile a:last-of-type{border-bottom:none}
+    .mobile .nav-cta{margin-top:14px;width:100%;justify-content:center}
+    /* hero */
+    .hero{position:relative;padding:132px 0 40px;min-height:100vh;display:flex;align-items:center;overflow:clip}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid rgba(240,163,90,.28);background:rgba(240,163,90,.08);color:#F2C48F;font-size:.8rem;font-weight:600;margin-bottom:26px}
+    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(69,211,154,.12);animation:pulse 2.2s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(69,211,154,.12)}50%{box-shadow:0 0 0 8px rgba(69,211,154,.06)}}
+    h1{font-family:'Sora',sans-serif;font-size:clamp(2.3rem,5.6vw,4.35rem);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin-bottom:20px;max-width:760px}
+    .lead{font-size:clamp(1rem,1.8vw,1.15rem);color:#C3CFDB;max-width:600px;line-height:1.75;margin-bottom:30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;font-weight:700;font-size:.94rem;transition:transform .22s var(--ease), box-shadow .25s, background .2s, border-color .2s;cursor:pointer;border:1px solid transparent}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translateY(0)}
+    .btn-primary{background:var(--blue);color:#07131F;box-shadow:0 10px 30px rgba(60,139,255,.22)}
+    .btn-primary:hover{background:#63A6FF;box-shadow:0 14px 36px rgba(60,139,255,.32)}
+    .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--ink)}
+    .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.24)}
+    .btn-wa{background:rgba(69,211,154,.08);border-color:rgba(69,211,154,.28);color:#BFF3DA}
+    .btn-wa:hover{background:rgba(69,211,154,.14)}
+    .trust{display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--muted);font-size:.84rem}
+    .trust span{display:inline-flex;align-items:center;gap:8px}
+    .trust svg{color:var(--amber);flex-shrink:0}
+    /* 3d stage */
+    .stage{position:relative;min-height:620px;perspective:1200px}
+    #hero3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;cursor:grab}
+    #hero3d:active{cursor:grabbing}
+    .stage-glow{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none;z-index:0}
+    .sg1{width:420px;height:420px;right:5%;top:10%;background:radial-gradient(circle, rgba(60,139,255,.35) 0%, rgba(60,139,255,0) 70%)}
+    .sg2{width:260px;height:260px;left:5%;bottom:10%;background:radial-gradient(circle, rgba(240,163,90,.25) 0%, rgba(240,163,90,0) 70%)}
+    .float-card{position:absolute;z-index:3;background:rgba(18,24,33,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.28);transform-style:preserve-3d;will-change:transform}
+    .fc-status{left:0;top:14%;width:230px;animation:floatY 7s ease-in-out infinite}
+    .fc-done{right:0;bottom:12%;width:240px;animation:floatY 6.5s ease-in-out infinite 1s}
+    .fc-rating{right:6%;top:6%;width:170px;animation:floatY 8s ease-in-out infinite .5s}
+    @keyframes floatY{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
+    .fc-label{display:flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7EDFAF;margin-bottom:8px}
+    .fc-label .live{width:7px;height:7px;border-radius:50%;background:#45D39A;animation:pulse 2s infinite}
+    .fc-title{font-family:'Sora',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:10px}
+    .fc-steps{display:flex;flex-direction:column;gap:7px}
+    .fc-step{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--muted)}
+    .fc-step b{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+    .fc-step.done b{background:rgba(69,211,154,.18);color:#6BE3B2;border:1px solid rgba(69,211,154,.35)}
+    .fc-step.now b{background:rgba(60,139,255,.18);color:#8FC0FF;border:1px solid rgba(60,139,255,.4)}
+    .fc-step.wait b{background:transparent;color:#6A7685;border:1px solid rgba(255,255,255,.12)}
+    .fc-step.done,.fc-step.now{color:#DCE7F3}
+    .fc-eta{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:.7rem;color:var(--muted)}
+    .fc-eta strong{color:var(--amber2)}
+    .fc-row{display:flex;gap:12px;align-items:flex-start}
+    .fc-check{width:40px;height:40px;border-radius:12px;background:rgba(69,211,154,.14);border:1px solid rgba(69,211,154,.28);color:#6BE3B2;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .fc-sub{font-size:.74rem;color:var(--muted);margin-top:2px}
+    .fc-stars{color:#F2B86A;font-size:12px;letter-spacing:2px;margin-top:6px}
+    .fc-time{font-size:.66rem;color:var(--dim);margin-top:6px}
+    .rating-big{font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;color:var(--amber2);line-height:1}
+    .rating-row{display:flex;align-items:flex-end;gap:10px;margin-bottom:8px}
+    .rating-meta{font-size:.72rem;color:var(--muted);line-height:1.4}
+    .rating-points{display:flex;flex-direction:column;gap:6px;font-size:.72rem;color:#D2DCE8}
+    .rating-points span{display:flex;align-items:center;gap:7px}
+    .rating-points i{color:var(--amber);font-style:normal}
+    /* stats */
+    .stats{padding:28px 0 10px;position:relative;z-index:2}
+    .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:rgba(18,24,33,.55);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px);overflow:hidden}
+    .stat{padding:26px 20px;text-align:center;border-right:1px solid var(--line)}
+    .stat:last-child{border-right:none}
+    .stat-val{font-family:'Sora',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;line-height:1;margin-bottom:6px;color:var(--ink)}
+    .stat-val .acc{color:var(--blue2)}
+    .stat-lbl{font-size:.8rem;color:var(--muted)}
+    /* marquee */
+    .marquee{padding:28px 0 10px;overflow:hidden;position:relative}
+    .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+    .marquee::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+    .marquee::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+    .marquee-label{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#7E8B9A;margin-bottom:16px}
+    .mq-track{display:flex;gap:14px;width:max-content;animation:marq 32s linear infinite}
+    .mq-track:hover{animation-play-state:paused}
+    @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .mq-pill{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#AAB7C6;font-size:.8rem;font-weight:600;white-space:nowrap}
+    /* sections */
+    section{padding:96px 0;position:relative}
+    .sec-head{margin-bottom:46px;max-width:680px}
+    .sec-head.center{text-align:center;margin-left:auto;margin-right:auto}
+    .tag{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber2);margin-bottom:16px}
+    .tag::before{content:"";width:22px;height:2px;background:var(--amber);border-radius:2px}
+    .sec-head.center .tag::before{display:none}
+    .sec-head.center .tag::after{content:"";width:22px;height:2px;background:var(--amber);border-radius:2px}
+    h2{font-family:'Sora',sans-serif;font-size:clamp(1.9rem,4.2vw,3.2rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;margin-bottom:14px}
+    .sec-p{color:var(--muted);font-size:1.02rem;line-height:1.75;max-width:620px}
+    .sec-head.center .sec-p{margin:0 auto}
+    /* services */
+    .services{background:linear-gradient(180deg, transparent, rgba(60,139,255,.03) 50%, transparent)}
+    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .28s var(--ease), border-color .28s, box-shadow .28s;position:relative;overflow:hidden;transform-style:preserve-3d}
+    .card:hover{border-color:rgba(122,180,255,.28);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+    .card::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(122,180,255,.5),transparent);opacity:0;transition:opacity .3s}
+    .card:hover::after{opacity:1}
+    .svc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid rgba(255,255,255,.06)}
+    .svc-icon.blue{background:rgba(60,139,255,.12);color:#7AB4FF}
+    .svc-icon.amber{background:rgba(240,163,90,.12);color:#F2C48F}
+    .svc-icon.teal{background:rgba(69,211,154,.10);color:#7EE0B8}
+    .svc-icon.violet{background:rgba(167,139,250,.10);color:#C4B5FD}
+    .svc-icon.rose{background:rgba(251,146,160,.10);color:#FCA5B3}
+    .svc-icon.cyan{background:rgba(103,232,249,.10);color:#A5F3FC}
+    .card h3{font-family:'Sora',sans-serif;font-size:1.12rem;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+    .card p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:16px}
+    .ticks{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .ticks li{display:flex;align-items:flex-start;gap:9px;font-size:.84rem;color:#C9D5E2}
+    .ticks li svg{flex-shrink:0;margin-top:2px}
+    .ticks .c-blue{color:#6FAEFF}.ticks .c-amber{color:#F0B270}.ticks .c-teal{color:#6DD9AE}
+    .ticks .c-violet{color:#B9A7F7}.ticks .c-rose{color:#F7A8B5}.ticks .c-cyan{color:#8BE7F2}
+    /* why */
+    .why-layout{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+    .why-points{display:flex;flex-direction:column;gap:22px;margin-top:28px}
+    .why-point{display:flex;gap:16px}
+    .why-ico{width:48px;height:48px;border-radius:14px;background:rgba(60,139,255,.1);border:1px solid rgba(60,139,255,.2);color:#7AB4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .why-ico.amber{background:rgba(240,163,90,.1);border-color:rgba(240,163,90,.22);color:#F2C48F}
+    .why-point h3{font-family:'Sora',sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:4px}
+    .why-point p{color:var(--muted);font-size:.88rem;line-height:1.7}
+    .why-panel{background:linear-gradient(180deg,#151C26,#10161F);border:1px solid var(--line2);border-radius:24px;padding:30px;box-shadow:var(--shadow);position:relative}
+    .why-panel::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(122,180,255,.35),transparent 40%,transparent 60%,rgba(240,163,90,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+    .panel-kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .panel-kicker::after{content:"";height:1px;flex:1;background:var(--line)}
+    .metric{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+    .metric:last-of-type{border-bottom:none;padding-bottom:0}
+    .metric h4{font-size:.95rem;font-weight:600;margin-bottom:4px}
+    .metric p{font-size:.8rem;color:var(--muted);line-height:1.6;max-width:300px}
+    .metric .val{font-family:'Sora',sans-serif;font-weight:800;font-size:1.2rem;color:var(--blue2);white-space:nowrap}
+    .metric .val.amber{color:var(--amber2)}
+    .panel-note{margin-top:22px;padding:16px 18px;border-radius:14px;background:rgba(240,163,90,.07);border:1px solid rgba(240,163,90,.18);color:#EBD8C2;font-size:.84rem;line-height:1.65}
+    .panel-note strong{color:var(--amber2)}
+    /* process */
+    .process{background:linear-gradient(180deg, rgba(240,163,90,.03), transparent 40%)}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+    .process-grid::before{content:"";position:absolute;top:52px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(122,180,255,.35),rgba(240,163,90,.35),transparent);z-index:0}
+    .step{padding:24px;position:relative;z-index:1}
+    .step-num{width:56px;height:56px;border-radius:16px;background:#101720;border:1px solid rgba(122,180,255,.3);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:1rem;color:var(--blue2);margin-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    .step h3{font-family:'Sora',sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:8px}
+    .step p{color:var(--muted);font-size:.86rem;line-height:1.7}
+    /* testimonials */
+    .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .tcard{padding:28px}
+    .t-stars{color:#F2B86A;font-size:14px;letter-spacing:3px;margin-bottom:14px}
+    .t-quote{color:#D4DDE8;font-size:.94rem;line-height:1.75;margin-bottom:20px;position:relative}
+    .t-quote::before{content:"“";position:absolute;top:-10px;left:-4px;font-family:'Sora',sans-serif;font-size:4rem;line-height:1;color:rgba(122,180,255,.12);pointer-events:none}
+    .t-author{display:flex;align-items:center;gap:12px}
+    .t-av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:.8rem;background:rgba(60,139,255,.14);color:#9CC7FF;border:1px solid rgba(60,139,255,.2)}
+    .t-name{font-weight:700;font-size:.86rem}
+    .t-loc{font-size:.74rem;color:var(--dim)}
+    /* contact */
+    .contact-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+    .contact-left{padding:10px 0}
+    .contact-left .sec-p{margin-bottom:28px}
+    .contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .cc{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:transform .22s var(--ease), border-color .22s, background .22s}
+    .cc:hover{transform:translateY(-3px);border-color:rgba(122,180,255,.28);background:rgba(255,255,255,.05)}
+    .cc-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cc-ico.phone{background:rgba(60,139,255,.12);color:#7AB4FF}
+    .cc-ico.wa{background:rgba(69,211,154,.12);color:#6BE3B2}
+    .cc-ico.mail{background:rgba(240,163,90,.12);color:#F2C48F}
+    .cc-ico.ig{background:rgba(232,121,167,.12);color:#F2A7C8}
+    .cc-k{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+    .cc-v{font-size:.92rem;font-weight:600;color:#EAF1F8;word-break:break-word}
+    .cc-h{font-size:.74rem;color:var(--muted);margin-top:3px}
+    .contact-cta{background:linear-gradient(180deg,#151D28,#101720);border:1px solid var(--line2);border-radius:24px;padding:34px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+    .contact-cta h3{font-family:'Sora',sans-serif;font-size:1.7rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
+    .contact-cta p{color:var(--muted);margin-bottom:22px;line-height:1.75;font-size:.95rem}
+    .cta-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+    .cta-list li{display:flex;gap:10px;align-items:flex-start;color:#D7E2EE;font-size:.9rem}
+    .cta-list svg{color:var(--amber);flex-shrink:0;margin-top:2px}
+    .cta-actions{display:flex;flex-wrap:wrap;gap:12px}
+    /* footer */
+    footer{padding:34px 0 44px;border-top:1px solid var(--line);position:relative}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .foot-left{display:flex;align-items:center;gap:14px}
+    .foot-left img{width:34px;height:34px;border-radius:9px}
+    .foot-brand{font-family:'Sora',sans-serif;font-weight:700}
+    .foot-brand span{display:block;font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--muted);font-weight:400;margin-top:2px}
+    .foot-right{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .foot-right a{color:var(--muted);font-size:.84rem;transition:color .2s}
+    .foot-right a:hover{color:var(--ink)}
+    .foot-copy{width:100%;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:.76rem;color:#6E7C8C;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease), transform .7s var(--ease)}
+    .reveal.show{opacity:1;transform:none}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+    /* responsive */
+    @media (max-width:1100px){
+      .hero-grid{grid-template-columns:1fr;gap:10px}
+      .stage{min-height:560px;max-width:760px;margin:0 auto;width:100%}
+      .hero{min-height:auto;padding-top:120px}
+    }
+    @media (max-width:900px){
+      .svc-grid{grid-template-columns:repeat(2,1fr)}
+      .why-layout,.contact-wrap{grid-template-columns:1fr}
+      .process-grid{grid-template-columns:repeat(2,1fr)}
+      .process-grid::before{display:none}
+      .test-grid{grid-template-columns:1fr}
+      .stats-bar{grid-template-columns:repeat(2,1fr)}
+      .stat:nth-child(2){border-right:none}
+      .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+    }
+    @media (max-width:720px){
+      .nav-links,.nav-cta.desk{display:none}
+      .hamb{display:inline-flex}
+      .hero{padding-top:110px}
+      h1{font-size:clamp(2rem,9vw,3.2rem)}
+      .stage{min-height:460px}
+      .fc-status{left:-6px;top:6%;width:200px}
+      .fc-done{right:-6px;bottom:6%;width:210px}
+      .fc-rating{display:none}
+      .contact-cards{grid-template-columns:1fr}
+      section{padding:72px 0}
+    }
+    @media (max-width:560px){
+      .svc-grid,.process-grid{grid-template-columns:1fr}
+      .stats-bar{grid-template-columns:1fr 1fr}
+      .stat{padding:20px 12px}
+      .hero-actions{flex-direction:column;align-items:flex-start}
+      .btn{width:100%;justify-content:center}
+      .hero-actions .btn{max-width:340px}
+      .stage{min-height:400px}
+      .fc-status,.fc-done{transform:scale(.9)}
+      .fc-status{left:-10px}.fc-done{right:-10px}
+      .foot{flex-direction:column;align-items:flex-start}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+      .reveal{opacity:1;transform:none}
+      .mq-track{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="gridfx" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a class="brand" href="#inicio" aria-label="Bliss Repair inicio">
+        <img src="assets/logo.png" alt="Logo de Bliss Repair" width="38" height="38"/>
+        <span>Bliss <small>Repair</small></span>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Por qué nosotros</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta desk" href="https://wa.me/34643210656?text=Hola%2C%20quiero%20pedir%20una%20cita%20para%20reparar%20un%20dispositivo." target="_blank" rel="noopener">Pedir cita</a>
+      <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="mobile" id="mobile" role="dialog" aria-label="Menú móvil">
+    <a href="#servicios" class="mm">Servicios</a>
+    <a href="#nosotros" class="mm">Por qué nosotros</a>
+    <a href="#proceso" class="mm">Proceso</a>
+    <a href="#opiniones" class="mm">Opiniones</a>
+    <a href="#contacto" class="mm">Contacto</a>
+    <a class="nav-cta" href="https://wa.me/34643210656?text=Hola%2C%20quiero%20pedir%20una%20cita%20para%20reparar%20un%20dispositivo." target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
+  </div>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal show"><span class="dot" aria-hidden="true"></span>Reparación electrónica en Cantillana, Sevilla</p>
+          <h1 class="reveal show d1">Tu dispositivo,<br><span class="g">en manos expertas.</span></h1>
+          <p class="lead reveal show d2">Reparamos móviles, ordenadores y portátiles con diagnóstico gratuito, precios claros y el cuidado de quien trata cada equipo como si fuera suyo.</p>
+          <div class="hero-actions reveal show d3">
+            <a class="btn btn-primary" href="https://wa.me/34643210656?text=Hola%2C%20quiero%20pedir%20una%20cita%20para%20reparar%20un%20dispositivo." target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Pedir cita por WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+          <div class="trust reveal show d4">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Diagnóstico gratuito</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin sorpresas en el precio</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Garantía en la reparación</span>
+          </div>
+        </div>
+
+        <div class="stage reveal show d2" id="stage" aria-label="Ilustración 3D interactiva de un dispositivo en reparación">
+          <div class="stage-glow sg1" aria-hidden="true"></div>
+          <div class="stage-glow sg2" aria-hidden="true"></div>
+          <canvas id="hero3d"></canvas>
+
+          <div class="float-card fc-status" aria-hidden="true">
+            <div class="fc-label"><span class="live"></span>En taller</div>
+            <div class="fc-title">iPhone 13 · Pantalla</div>
+            <div class="fc-steps">
+              <div class="fc-step done"><b>✓</b>Diagnóstico</div>
+              <div class="fc-step now"><b>●</b>Cambio de pieza</div>
+              <div class="fc-step wait"><b>○</b>Control de calidad</div>
+            </div>
+            <div class="fc-eta">Entrega estimada: <strong>hoy</strong></div>
+          </div>
+
+          <div class="float-card fc-done" aria-hidden="true">
+            <div class="fc-row">
+              <div class="fc-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></div>
+              <div>
+                <div class="fc-title" style="margin-bottom:2px">Reparación lista</div>
+                <div class="fc-sub">Portátil · SSD + limpieza</div>
+                <div class="fc-stars">★★★★★</div>
+                <div class="fc-time">Aviso enviado al cliente</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card fc-rating" aria-hidden="true">
+            <div class="rating-row">
+              <div class="rating-big">4.9</div>
+              <div class="rating-meta">valoración<br>de clientes</div>
+            </div>
+            <div class="rating-points">
+              <span><i>✓</i>Trato cercano</span>
+              <span><i>✓</i>Precio honesto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap">
+        <div class="stats-bar reveal">
+          <div class="stat"><div class="stat-val" data-to="98" data-suffix="%">0<span class="acc">%</span></div><div class="stat-lbl">Clientes satisfechos</div></div>
+          <div class="stat"><div class="stat-val" data-to="500" data-suffix="+">0<span class="acc">+</span></div><div class="stat-lbl">Dispositivos reparados</div></div>
+          <div class="stat"><div class="stat-val" data-to="5" data-suffix="+">0<span class="acc">+</span></div><div class="stat-lbl">Años de experiencia</div></div>
+          <div class="stat"><div class="stat-val" data-to="24" data-suffix="h">0<span class="acc">h</span></div><div class="stat-lbl">Tiempo medio habitual</div></div>
+        </div>
+      </div>
+    </div>    <div class="marquee" aria-label="Marcas con las que trabajamos">
+      <div class="wrap"><p class="marquee-label">Trabajamos con las principales marcas</p></div>
+      <div class="mq-track" aria-hidden="true">
+        <span class="mq-pill">Apple / iPhone</span><span class="mq-pill">Samsung</span><span class="mq-pill">Xiaomi</span><span class="mq-pill">Huawei</span><span class="mq-pill">OPPO</span><span class="mq-pill">Realme</span><span class="mq-pill">Motorola</span><span class="mq-pill">HP</span><span class="mq-pill">Lenovo</span><span class="mq-pill">ASUS</span><span class="mq-pill">Acer</span><span class="mq-pill">Dell</span><span class="mq-pill">Sony PlayStation</span><span class="mq-pill">Nintendo</span>
+        <span class="mq-pill">Apple / iPhone</span><span class="mq-pill">Samsung</span><span class="mq-pill">Xiaomi</span><span class="mq-pill">Huawei</span><span class="mq-pill">OPPO</span><span class="mq-pill">Realme</span><span class="mq-pill">Motorola</span><span class="mq-pill">HP</span><span class="mq-pill">Lenovo</span><span class="mq-pill">ASUS</span><span class="mq-pill">Acer</span><span class="mq-pill">Dell</span><span class="mq-pill">Sony PlayStation</span><span class="mq-pill">Nintendo</span>
+      </div>
+    </div>
+    <section class="section services" id="servicios" aria-label="Servicios">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="tag">Servicios</p>
+          <h2>Lo que reparamos, <span class="g">lo dejamos fino.</span></h2>
+          <p class="sec-p">Soluciones claras para los problemas de siempre. Si tu dispositivo tiene arreglo, te lo decimos; y si no compensa, también.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="card reveal">
+            <div class="svc-icon blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="2.5"/><line x1="10" y1="17" x2="14" y2="17"/></svg></div>
+            <h3>Reparación de móviles</h3>
+            <p>Pantallas, baterías, conectores y software. Trabajamos con iPhone, Samsung, Xiaomi, OPPO y más.</p>
+            <ul class="ticks">
+              <li><svg class="c-blue" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Pantallas y cristales</li>
+              <li><svg class="c-blue" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Baterías y carga</li>
+              <li><svg class="c-blue" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Cámaras, audio y puertos</li>
+            </ul>
+          </article>
+          <article class="card reveal d1">
+            <div class="svc-icon amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <h3>PC y portátiles</h3>
+            <p>Desde un equipo que no enciende hasta uno que va lento. Diagnóstico preciso y arreglo a medida.</p>
+            <ul class="ticks">
+              <li><svg class="c-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Sustitución de componentes</li>
+              <li><svg class="c-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Limpieza y pasta térmica</li>
+              <li><svg class="c-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Ampliación de RAM y SSD</li>
+            </ul>
+          </article>
+          <article class="card reveal d2">
+            <div class="svc-icon teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></div>
+            <h3>Optimización y software</h3>
+            <p>¿Va lento? Lo ponemos a punto para que vuelva a volar, sin perder lo importante.</p>
+            <ul class="ticks">
+              <li><svg class="c-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Eliminación de virus y malware</li>
+              <li><svg class="c-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Reinstalación de sistema</li>
+              <li><svg class="c-teal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Puesta a punto y drivers</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="svc-icon violet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <h3>Diagnóstico gratuito</h3>
+            <p>Antes de tocar nada, revisamos tu equipo y te explicamos qué le pasa y cuánto costaría.</p>
+            <ul class="ticks">
+              <li><svg class="c-violet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Revisión sin coste</li>
+              <li><svg class="c-violet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Presupuesto cerrado</li>
+              <li><svg class="c-violet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Sin compromiso</li>
+            </ul>
+          </article>
+          <article class="card reveal d1">
+            <div class="svc-icon cyan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <h3>Mantenimiento preventivo</h3>
+            <p>Una revisión a tiempo evita averías caras. Ideal para equipos que usan mucho calor o polvo.</p>
+            <ul class="ticks">
+              <li><svg class="c-cyan" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Limpieza interna completa</li>
+              <li><svg class="c-cyan" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Cambio de pasta térmica</li>
+              <li><svg class="c-cyan" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Revisión de estado de batería</li>
+            </ul>
+          </article>
+          <article class="card reveal d2">
+            <div class="svc-icon rose"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="12" rx="3"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+            <h3>Consolas y otros dispositivos</h3>
+            <p>Tablets, consolas, mandos y más. Si lleva electrónica, échale un vistazo con nosotros.</p>
+            <ul class="ticks">
+              <li><svg class="c-rose" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Tablets e iPads</li>
+              <li><svg class="c-rose" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Consolas y mandos</li>
+              <li><svg class="c-rose" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Consulta sin compromiso</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="opiniones" aria-label="Opiniones de clientes">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <p class="tag">Opiniones</p>
+          <h2>Lo que dicen <span class="g">nuestros clientes.</span></h2>
+          <p class="sec-p">Lo más importante para nosotros es que vuelvas a confiar en tu dispositivo (y en nosotros).</p>
+        </div>
+        <div class="test-grid">
+          <article class="card tcard reveal">
+            <div class="t-stars" aria-label="5 de 5">★★★★★</div>
+            <p class="t-quote">Traje el móvil con la pantalla rota y en el mismo día lo tenía como nuevo. Me explicaron el precio antes y no hubo sorpresas.</p>
+            <div class="t-author"><div class="t-av">MG</div><div><div class="t-name">María G.</div><div class="t-loc">Cantillana</div></div></div>
+          </article>
+          <article class="card tcard reveal d1">
+            <div class="t-stars" aria-label="5 de 5">★★★★★</div>
+            <p class="t-quote">El portátil iba lentísimo y pensaba cambiarlo. Le pusieron un SSD y ahora va volando. Trato cercano y muy profesional.</p>
+            <div class="t-author"><div class="t-av" style="background:rgba(240,163,90,.14);color:#F2C48F;border:1px solid rgba(240,163,90,.2)">CR</div><div><div class="t-name">Carlos R.</div><div class="t-loc">Sevilla</div></div></div>
+          </article>
+          <article class="card tcard reveal d2">
+            <div class="t-stars" aria-label="5 de 5">★★★★★</div>
+            <p class="t-quote">Rápidos y honestos. Me dijeron exactamente qué tenía la consola y cuánto costaba. Ya he vuelto otra vez.</p>
+            <div class="t-author"><div class="t-av" style="background:rgba(69,211,154,.12);color:#7EE0B8;border:1px solid rgba(69,211,154,.2)">AM</div><div><div class="t-name">Ana M.</div><div class="t-loc">Cantillana</div></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto" aria-label="Contacto">
+      <div class="wrap contact-wrap">
+        <div class="contact-left reveal">
+          <p class="tag">Contacto</p>
+          <h2>¿Lo arreglamos? <span class="g">Escríbenos.</span></h2>
+          <p class="sec-p">Cuéntanos qué le pasa a tu dispositivo y te respondemos lo antes posible. El diagnóstico es gratuito y sin compromiso.</p>
+          <div class="contact-cards">
+            <a class="cc" href="tel:+34643210656">
+              <div class="cc-ico phone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg></div>
+              <div><div class="cc-k">Teléfono</div><div class="cc-v">643 210 656</div><div class="cc-h">Llámanos o escríbenos</div></div>
+            </a>
+            <a class="cc" href="https://wa.me/34643210656?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20reparar%20un%20dispositivo." target="_blank" rel="noopener">
+              <div class="cc-ico wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+              <div><div class="cc-k">WhatsApp</div><div class="cc-v">643 210 656</div><div class="cc-h">Respuesta rápida</div></div>
+            </a>
+            <a class="cc" href="mailto:blisshop@proton.me">
+              <div class="cc-ico mail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 6 8 7 8-7"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></div>
+              <div><div class="cc-k">Email</div><div class="cc-v">blisshop@proton.me</div><div class="cc-h">Escríbenos con calma</div></div>
+            </a>
+            <a class="cc" href="https://instagram.com/blissrepairshop" target="_blank" rel="noopener">
+              <div class="cc-ico ig"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+              <div><div class="cc-k">Instagram</div><div class="cc-v">@blissrepairshop</div><div class="cc-h">Trabajos y novedades</div></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-cta reveal d2">
+          <p class="tag">Pide tu cita</p>
+          <h3>Diagnóstico gratuito,<br>sin compromiso.</h3>
+          <p>Tráenos tu dispositivo a Cantillana o escríbenos por WhatsApp. Te diremos qué le pasa y cuánto costará antes de hacer nada.</p>
+          <ul class="cta-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Respondemos lo antes posible</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Presupuesto claro antes de reparar</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Cantillana, Sevilla</li>
+          </ul>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://wa.me/34643210656?text=Hola%2C%20quiero%20pedir%20una%20cita%20para%20reparar%20un%20dispositivo." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+            <a class="btn btn-ghost" href="tel:+34643210656">Llamar ahora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="foot-left">
+        <img src="assets/logo.png" alt="Bliss Repair" width="34" height="34"/>
+        <div class="foot-brand">Bliss Repair<span>Reparación electrónica en Cantillana, Sevilla</span></div>
+      </div>
+      <div class="foot-right">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="https://instagram.com/blissrepairshop" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:blisshop@proton.me">Email</a>
+      </div>
+      <div class="foot-copy">
+        <span>© 2026 Bliss Repair. Todos los derechos reservados.</span>
+        <span>Cantillana, Sevilla · 643 210 656</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module">
+    // --- Mobile menu / nav ---
+    const nav = document.getElementById('nav');
+    const hamb = document.getElementById('hamb');
+    const mobile = document.getElementById('mobile');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+    hamb.addEventListener('click', () => {
+      const open = mobile.classList.toggle('open');
+      hamb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobile.classList.remove('open'); hamb.setAttribute('aria-expanded','false'); }));
+
+    // --- Scroll reveal ---
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = document.querySelectorAll('.reveal:not(.show)');
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+      }, {threshold: 0.12});
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('show'));
+    }
+
+    // --- Counters ---
+    const counters = document.querySelectorAll('[data-to]');
+    const animateCount = (el) => {
+      const to = +el.dataset.to, suffix = el.dataset.suffix || '';
+      if (reduce) { el.innerHTML = to + '<span class="acc">' + suffix + '</span>'; return; }
+      const dur = 1600, start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(ease * to);
+        el.innerHTML = val + '<span class="acc">' + suffix + '</span>';
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      const cio = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); } });
+      }, {threshold: 0.4});
+      counters.forEach(c => cio.observe(c));
+    } else { counters.forEach(animateCount); }
+
+    // --- 3D tilt on cards ---
+    const canTilt = !reduce && window.matchMedia('(pointer:fine)').matches;
+    if (canTilt) {
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
+
+    // --- Three.js hero scene ---
+    async function init3D() {
+      const canvas = document.getElementById('hero3d');
+      const stage = document.getElementById('stage');
+      if (!canvas || !stage) return;
+      if (reduce) { canvas.style.display = 'none'; return; }
+      let THREE;
+      try {
+        THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+      } catch (e) {
+        canvas.style.display = 'none'; // graceful fallback
+        return;
+      }
+      const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      camera.position.set(0, 0.2, 6.2);
+
+      // lights
+      scene.add(new THREE.AmbientLight(0xbfd8ff, 0.55));
+      const key = new THREE.DirectionalLight(0x9fd0ff, 1.6); key.position.set(3, 4, 5); scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffc78a, 1.1); fill.position.set(-4, 1, 3); scene.add(fill);
+      const rim = new THREE.PointLight(0x5aa8ff, 2.2, 20); rim.position.set(-2, 2, -3); scene.add(rim);
+      const under = new THREE.PointLight(0xf0a35a, 1.2, 10); under.position.set(1.5, -2.5, 2); scene.add(under);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // phone body
+      const bodyGeo = new THREE.BoxGeometry(2.1, 4.1, 0.22);
+      const bodyMat = new THREE.MeshPhysicalMaterial({color:0x1a2230, metalness:0.85, roughness:0.25, clearcoat:0.6, clearcoatRoughness:0.25});
+      const body = new THREE.Mesh(bodyGeo, bodyMat);
+      group.add(body);
+
+      // frame edge
+      const frameGeo = new THREE.BoxGeometry(2.18, 4.18, 0.16);
+      const frameMat = new THREE.MeshStandardMaterial({color:0x6f8096, metalness:1, roughness:0.18});
+      const frame = new THREE.Mesh(frameGeo, frameMat);
+      group.add(frame);
+
+      // screen
+      const screenGeo = new THREE.PlaneGeometry(1.86, 3.78);
+      const screenMat = new THREE.MeshPhysicalMaterial({color:0x0c1a2e, metalness:0.1, roughness:0.08, emissive:0x1a4f8a, emissiveIntensity:0.55, clearcoat:1, clearcoatRoughness:0.05});
+      const screen = new THREE.Mesh(screenGeo, screenMat);
+      screen.position.z = 0.116;
+      group.add(screen);
+
+      // screen glow content
+      function makeScreenTexture() {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 1024;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0,0,200,1024);
+        g.addColorStop(0,'#0a1a2f'); g.addColorStop(0.5,'#102a4a'); g.addColorStop(1,'#091522');
+        ctx.fillStyle = g; ctx.fillRect(0,0,512,1024);
+        // glow circles
+        const glow = ctx.createRadialGradient(280,260,10,280,260,260);
+        glow.addColorStop(0,'rgba(90,160,255,0.55)'); glow.addColorStop(1,'rgba(90,160,255,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0,0,512,1024);
+        const glow2 = ctx.createRadialGradient(180,760,10,180,760,220);
+        glow2.addColorStop(0,'rgba(240,163,90,0.35)'); glow2.addColorStop(1,'rgba(240,163,90,0)');
+        ctx.fillStyle = glow2; ctx.fillRect(0,0,512,1024);
+        // status bar
+        ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 28px sans-serif'; ctx.fillText('9:41', 40, 70);
+        // logo circle
+        ctx.strokeStyle = 'rgba(122,180,255,0.9)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(256,420,90,0,Math.PI*2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(240,163,90,0.9)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(256,420,48,0,Math.PI*2); ctx.stroke();
+        ctx.fillStyle = 'rgba(122,180,255,0.9)'; ctx.beginPath(); ctx.arc(256,420,10,0,Math.PI*2); ctx.fill();
+        // wrench-like line
+        ctx.strokeStyle = 'rgba(200,225,255,0.85)'; ctx.lineWidth = 8; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(226,450); ctx.lineTo(286,390); ctx.stroke();
+        // text
+        ctx.fillStyle = '#EAF3FF'; ctx.font = '700 52px sans-serif'; ctx.textAlign='center'; ctx.fillText('Bliss Repair', 256, 600);
+        ctx.fillStyle = 'rgba(200,220,240,0.75)'; ctx.font = '400 28px sans-serif'; ctx.fillText('Tu dispositivo, en buenas manos', 256, 650);
+        // progress bar
+        ctx.fillStyle = 'rgba(255,255,255,0.12)'; roundRect(ctx,96,760,320,16,8); ctx.fill();
+        const pg = ctx.createLinearGradient(96,0,360,0); pg.addColorStop(0,'#3C8BFF'); pg.addColorStop(1,'#F0A35A');
+        ctx.fillStyle = pg; roundRect(ctx,96,760,230,16,8); ctx.fill();
+        ctx.fillStyle = 'rgba(200,220,240,0.8)'; ctx.font = '400 24px sans-serif'; ctx.fillText('Reparación en curso...', 256, 820);
+        // home indicator
+        ctx.fillStyle = 'rgba(255,255,255,0.35)'; roundRect(ctx,186,970,140,8,4); ctx.fill();
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+      function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+      screenMat.map = makeScreenTexture();
+      screenMat.emissiveMap = screenMat.map;
+      screenMat.needsUpdate = true;
+
+      // camera notch
+      const notchGeo = new THREE.CapsuleGeometry(0.045, 0.28, 4, 8);
+      const notchMat = new THREE.MeshBasicMaterial({color:0x05080d});
+      const notch = new THREE.Mesh(notchGeo, notchMat);
+      notch.rotation.z = Math.PI/2;
+      notch.position.set(0, 1.78, 0.12);
+      group.add(notch);
+
+      // side button
+      const btnGeo = new THREE.BoxGeometry(0.04, 0.35, 0.06);
+      const btnMat = new THREE.MeshStandardMaterial({color:0x8a9bb0, metalness:1, roughness:0.2});
+      const btn = new THREE.Mesh(btnGeo, btnMat);
+      btn.position.set(1.11, 0.6, 0);
+      group.add(btn);
+
+      // floating glass layers behind
+      const glassMat = new THREE.MeshPhysicalMaterial({color:0x8fc5ff, metalness:0, roughness:0.05, transparent:true, opacity:0.12, transmission:0.0, side:THREE.DoubleSide});
+      const layer1 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 5.2), glassMat);
+      layer1.position.set(-0.5, 0.1, -0.8);
+      layer1.rotation.y = 0.25;
+      group.add(layer1);
+      const layer2 = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.2), new THREE.MeshPhysicalMaterial({color:0xf0a35a, metalness:0, roughness:0.05, transparent:true, opacity:0.08, side:THREE.DoubleSide}));
+      layer2.position.set(1.3, -0.8, -1.2);
+      layer2.rotation.y = -0.2;
+      layer2.rotation.z = 0.15;
+      group.add(layer2);
+
+      // orbiting rings
+      const ringMat = new THREE.MeshBasicMaterial({color:0x6fb2ff, transparent:true, opacity:0.35});
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.015, 16, 120), ringMat);
+      ring1.rotation.x = Math.PI * 0.52;
+      ring1.rotation.y = Math.PI * 0.12;
+      group.add(ring1);
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.01, 16, 120), new THREE.MeshBasicMaterial({color:0xf0b06a, transparent:true, opacity:0.22}));
+      ring2.rotation.x = Math.PI * 0.42;
+      ring2.rotation.y = -Math.PI * 0.25;
+      group.add(ring2);
+
+      // particles
+      const pCount = 120;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i=0;i<pCount;i++){ pPos[i*3]=(Math.random()-0.5)*7; pPos[i*3+1]=(Math.random()-0.5)*7; pPos[i*3+2]=(Math.random()-0.5)*4 - 0.5; }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+      const pMat = new THREE.PointsMaterial({color:0x9fd0ff, size:0.035, transparent:true, opacity:0.7});
+      const points = new THREE.Points(pGeo, pMat);
+      group.add(points);
+
+      // small floating screws/chips
+      const chipGeo = new THREE.CylinderGeometry(0.12,0.12,0.04,6);
+      const chipMat = new THREE.MeshStandardMaterial({color:0xf0b06a, metalness:0.9, roughness:0.25});
+      const chip1 = new THREE.Mesh(chipGeo, chipMat); chip1.position.set(1.8,1.6,0.6); chip1.rotation.x=1.2; group.add(chip1);
+      const chip2 = new THREE.Mesh(chipGeo, new THREE.MeshStandardMaterial({color:0x8fb7e8, metalness:0.9, roughness:0.25}));
+      chip2.position.set(-1.9,-1.4,0.5); chip2.rotation.z=0.8; chip2.scale.set(0.8,0.8,0.8); group.add(chip2);
+      const boltGeo = new THREE.TorusGeometry(0.16,0.05,8,24);
+      const bolt = new THREE.Mesh(boltGeo, new THREE.MeshStandardMaterial({color:0xaec6df, metalness:1, roughness:0.2}));
+      bolt.position.set(-1.7,1.5,0.8); bolt.rotation.y=0.6; group.add(bolt);
+
+      // mouse / scroll parallax
+      let targetX = 0, targetY = 0, mouseX = 0, mouseY = 0, scrollY = 0;
+      const onMove = (e) => {
+        const r = stage.getBoundingClientRect();
+        mouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        mouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      };
+      window.addEventListener('mousemove', onMove, {passive:true});
+      window.addEventListener('scroll', () => { scrollY = window.scrollY || 0; }, {passive:true});
+
+      function resize() {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // floating cards parallax
+      const cards = stage.querySelectorAll('.float-card');
+      let t = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        t += 0.01;
+        targetX += (mouseX - targetX) * 0.04;
+        targetY += (mouseY - targetY) * 0.04;
+        group.rotation.y = targetX * 0.45 + Math.sin(t * 0.4) * 0.08;
+        group.rotation.x = -targetY * 0.25 + Math.cos(t * 0.35) * 0.04;
+        group.position.y = Math.sin(t * 0.8) * 0.12 - Math.min(scrollY, 600) * 0.00025;
+        ring1.rotation.z += 0.002;
+        ring2.rotation.z -= 0.0015;
+        points.rotation.y += 0.0008;
+        chip1.rotation.y += 0.01; chip1.position.y = 1.6 + Math.sin(t*1.2)*0.12;
+        chip2.rotation.x += 0.008; chip2.position.y = -1.4 + Math.cos(t*1.1)*0.1;
+        bolt.rotation.x += 0.01; bolt.rotation.z += 0.01;
+        cards.forEach((c, i) => {
+          const depth = (i + 1) * 6;
+          const base = c.dataset.base || '';
+          c.style.transform = `translate3d(${-targetX*depth}px, ${-targetY*depth + Math.sin(t + i)*6}px, 0)`;
+        });
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+    init3D();
+  </script>
+</body>
+</html>
